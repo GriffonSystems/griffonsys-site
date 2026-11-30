@@ -1,4 +1,11 @@
 {
+  "redirects": [
+    {
+      "source": "/locations/:city/:service",
+      "destination": "/locations/:city",
+      "permanent": true
+    }
+  ],
   "rewrites": [
     {
       "source": "/api/(.*)",

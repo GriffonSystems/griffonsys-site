@@ -93,7 +93,7 @@ export default function Footer() {
             <ul className="space-y-2 text-sm text-gray-300">
               <li>
                 <Link
-                  to="/locations/elmhurst/security-integrator"
+                  to="/locations/elmhurst"
                   className="hover:text-white"
                 >
                   Elmhurst
@@ -101,7 +101,7 @@ export default function Footer() {
               </li>
               <li>
                 <Link
-                  to="/locations/oak-brook/security-integrator"
+                  to="/locations/oak-brook"
                   className="hover:text-white"
                 >
                   Oak Brook
@@ -109,7 +109,7 @@ export default function Footer() {
               </li>
               <li>
                 <Link
-                  to="/locations/chicago/security-integrator"
+                  to="/locations/chicago"
                   className="hover:text-white"
                 >
                   Chicago
@@ -117,7 +117,7 @@ export default function Footer() {
               </li>
               <li>
                 <Link
-                  to="/locations/downers-grove/security-integrator"
+                  to="/locations/downers-grove"
                   className="hover:text-white"
                 >
                   Downers Grove
@@ -125,7 +125,7 @@ export default function Footer() {
               </li>
               <li>
                 <Link
-                  to="/locations/naperville/security-integrator"
+                  to="/locations/naperville"
                   className="hover:text-white"
                 >
                   Naperville
@@ -133,7 +133,7 @@ export default function Footer() {
               </li>
               <li>
                 <Link
-                  to="/locations/hinsdale/security-integrator"
+                  to="/locations/hinsdale"
                   className="hover:text-white"
                 >
                   Hinsdale
@@ -141,7 +141,7 @@ export default function Footer() {
               </li>
               <li>
                 <Link
-                  to="/locations/wheaton/security-integrator"
+                  to="/locations/wheaton"
                   className="hover:text-white"
                 >
                   Wheaton
@@ -149,7 +149,7 @@ export default function Footer() {
               </li>
               <li>
                 <Link
-                  to="/locations/schaumburg/security-integrator"
+                  to="/locations/schaumburg"
                   className="hover:text-white"
                 >
                   Schaumburg

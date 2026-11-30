@@ -12,4 +12,3 @@ Disallow: /*__data.json$
 
 # Sitemap
 Sitemap: https://griffonsys.com/sitemap.xml
-Sitemap: https://griffonsys.com/sitemap-index.xml

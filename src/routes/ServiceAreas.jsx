@@ -2,53 +2,9 @@
 import React from "react"
 import { Helmet } from "react-helmet"
 import { Link } from "react-router-dom"
+import { CITY_LIST, slugify } from "../data/locationPages"
 
-const cities = [
-  "Chicago", "Arlington Heights", "Aurora", "Addison", "Algonquin", "Antioch",
-  "Barrington", "Bartlett", "Batavia", "Bensenville", "Bloomingdale",
-  "Bolingbrook", "Bridgeview", "Buffalo Grove", "Burr Ridge", "Carol Stream",
-  "Carpentersville", "Cary", "Channahon", "Chicago Ridge", "Cicero",
-  "Clarendon Hills", "Crystal Lake", "Darien", "Des Plaines", "Downers Grove",
-  "East Dundee", "Elgin", "Elk Grove Village", "Elmhurst", "Elmwood Park",
-  "Evanston", "Evergreen Park", "Fox Lake", "Fox River Grove", "Frankfort",
-  "Geneva", "Glen Ellyn", "Glencoe", "Glendale Heights", "Glenview", "Golf",
-  "Grayslake", "Gurnee", "Hainesville", "Hanover Park", "Harwood Heights",
-  "Hawthorn Woods", "Highland Park", "Highwood", "Hinsdale",
-  "Hoffman Estates", "Huntley", "Inverness", "Itasca", "Joliet", "Kildeer",
-  "La Grange", "La Grange Park", "Lake Bluff", "Lake Forest",
-  "Lake in the Hills", "Lake Villa", "Lake Zurich", "Lemont", "Libertyville",
-  "Lincolnshire", "Lincolnwood", "Lisle", "Lombard", "Long Grove", "McHenry",
-  "Medinah", "Melrose Park", "Mokena", "Mundelein", "Mount Prospect",
-  "Naperville", "New Lenox", "Niles", "North Aurora", "North Barrington",
-  "North Chicago", "Northbrook", "Northfield", "Northlake", "Oak Brook",
-  "Oak Lawn", "Oak Park", "Orland Park", "Oswego", "Palatine",
-  "Palos Heights", "Palos Hills", "Palos Park", "Park Ridge", "Plainfield",
-  "Prospect Heights", "River Forest", "River Grove", "Riverwoods",
-  "Riverside", "Rolling Meadows", "Romeoville", "Roselle", "Rosemont",
-  "Round Lake", "St. Charles", "Schaumburg", "Schiller Park", "Skokie",
-  "South Barrington", "South Elgin", "South Holland", "Streamwood",
-  "Sugar Grove", "Tinley Park", "Vernon Hills", "Villa Park", "Warrenville",
-  "Wauconda", "Waukegan", "West Chicago", "West Dundee", "Westchester",
-  "Western Springs", "Wheaton", "Wheeling", "Willow Springs", "Willowbrook",
-  "Wilmette", "Winfield", "Winnetka", "Wood Dale", "Woodridge", "Yorkville",
-
-  // Chicago Neighborhoods
-  "Lincoln Park", "Lakeview", "Wicker Park", "Bucktown", "Logan Square",
-  "River North", "Gold Coast", "South Loop", "West Loop", "Hyde Park",
-  "Bridgeport", "Chinatown", "Pilsen", "Albany Park", "Edison Park",
-  "Jefferson Park", "Irving Park", "Portage Park", "Avondale", "Edgewater",
-  "Rogers Park",
-]
-
-// Safer slugify: normalize apostrophes, dots, multiple spaces, etc.
-const slugify = (c) =>
-  c
-    .toLowerCase()
-    .trim()
-    .replace(/['’]/g, "")
-    .replace(/\./g, "")
-    .replace(/&/g, "and")
-    .replace(/\s+/g, "-")
+const cities = CITY_LIST
 
 export default function ServiceAreas() {
   // Match Canonical.jsx non-www convention
@@ -134,7 +90,7 @@ export default function ServiceAreas() {
         {[...cities].sort().map((city) => (
           <li key={city}>
             <Link
-              to={`/locations/${slugify(city)}/security-system-supplier`}
+              to={`/locations/${slugify(city)}`}
               className="text-blue-600 hover:text-blue-800 hover:underline"
             >
               {city}
