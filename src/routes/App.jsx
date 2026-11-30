@@ -1,5 +1,5 @@
 // src/routes/App.jsx
-import { Routes, Route } from "react-router-dom"
+import { Routes, Route, Navigate, useParams } from "react-router-dom"
 import Nav from "../components/Nav"
 import Footer from "../components/Footer"
 import { Analytics } from "@vercel/analytics/react"
@@ -52,8 +52,15 @@ import EventMobileStreetCameraAdmin from "./EventMobileStreetCameraAdmin"
 import VerkadaPlates from "./VerkadaPlates"
 
 // Dynamic SEO Local Pages
-import LocationSEO from "./LocationSEO"
-import VendorLocationSEO from "./VendorLocationSEO"
+import CityPage from "./CityPage"
+import { slugify } from "../data/locationPages"
+
+// Old /locations/<city>/<service> URLs → one page per city.
+// (Vercel returns a 301 for these before the app loads; this covers in-app navigation.)
+function LegacyLocationRedirect() {
+  const { city } = useParams()
+  return <Navigate to={`/locations/${slugify(city || "")}`} replace />
+}
 
 // Service Areas Hub Page
 import ServiceAreas from "./ServiceAreas"
@@ -160,18 +167,9 @@ export default function App() {
         <Route path="/from-the-field/avigilon-factory" element={<ComingSoon />} />
         <Route path="/from-the-field/municipal" element={<ComingSoon />} />
 
-        {/* Dynamic vendor-location pages */}
-        <Route
-          path="/locations/:city/verkada-installer"
-          element={<VendorLocationSEO />}
-        />
-        <Route
-          path="/locations/:city/avigilon-dealer"
-          element={<VendorLocationSEO />}
-        />
-
-        {/* Dynamic SEO location pages */}
-        <Route path="/locations/:city/:service" element={<LocationSEO />} />
+        {/* Location pages: one per city */}
+        <Route path="/locations/:city" element={<CityPage />} />
+        <Route path="/locations/:city/:service" element={<LegacyLocationRedirect />} />
 
         {/* Fallback */}
         <Route path="*" element={<NotFound />} />

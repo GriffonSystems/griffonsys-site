@@ -1,34 +1,20 @@
 // src/data/locationPages.js
-// FULL CHICAGOLAND COVERAGE — AUTO-GENERATED
+// One page per city/neighborhood at /locations/<slug>.
+// (Replaces the old five-pages-per-city setup: security-integrator,
+// access-control-integrator, security-system-supplier, verkada-installer,
+// avigilon-dealer. Those URLs now 301 to /locations/<slug> — see vercel.json.)
 
-// ---- Chicago Neighborhoods (NO “IL”) ----
-const NEIGHBORHOODS = new Set([
+// ---- Chicago Neighborhoods (no ", IL") ----
+export const NEIGHBORHOODS = new Set([
   "Lincoln Park", "Lakeview", "Wicker Park", "Bucktown", "Logan Square",
   "River North", "Gold Coast", "South Loop", "West Loop", "Hyde Park",
   "Bridgeport", "Chinatown", "Pilsen", "Albany Park", "Edison Park",
   "Jefferson Park", "Irving Park", "Portage Park", "Avondale", "Edgewater",
-  "Rogers Park"
-]);
+  "Rogers Park",
+])
 
-// ---- Shared Service Config (IL removed for neighborhoods only) ----
-function sameServices(cityName) {
-  const suffix = NEIGHBORHOODS.has(cityName) ? "" : ", IL";
-
-  return {
-    "security-integrator": {
-      title: `Security Camera & Access Control Integrator in ${cityName}${suffix}`,
-    },
-    "access-control-integrator": {
-      title: `Access Control Integrator in ${cityName}${suffix}`,
-    },
-    "security-system-supplier": {
-      title: `Security System Supplier in ${cityName}${suffix}`,
-    }
-  };
-}
-
-// ---- MASTER CITY LIST (MUST MATCH ServiceAreas.jsx) ----
-const CITY_LIST = [
+// ---- MASTER CITY LIST (single source of truth — ServiceAreas.jsx imports this) ----
+export const CITY_LIST = [
   // Chicagoland Cities & Villages
   "Chicago", "Arlington Heights", "Aurora", "Addison", "Algonquin", "Antioch",
   "Barrington", "Bartlett", "Batavia", "Bensenville", "Bloomingdale",
@@ -58,22 +44,45 @@ const CITY_LIST = [
   "Western Springs", "Wheaton", "Wheeling", "Willow Springs", "Willowbrook",
   "Wilmette", "Winfield", "Winnetka", "Wood Dale", "Woodridge", "Yorkville",
 
-  // Chicago Neighborhoods (IL removed)
+  // Chicago Neighborhoods
   "Lincoln Park", "Lakeview", "Wicker Park", "Bucktown", "Logan Square",
   "River North", "Gold Coast", "South Loop", "West Loop", "Hyde Park",
   "Bridgeport", "Chinatown", "Pilsen", "Albany Park", "Edison Park",
   "Jefferson Park", "Irving Park", "Portage Park", "Avondale", "Edgewater",
-  "Rogers Park"
-];
+  "Rogers Park",
+]
 
-// ---- FINAL EXPORT MAP ----
-export const LOCATION_PAGES = {};
+// ---- Optional local content, keyed by slug ----
+// Pages with real local detail are far more likely to be indexed and rank.
+// Add 1–3 short, true sentences per town: projects, the kinds of sites you've
+// done there, response time from Elmhurst, etc. Only name a client if they've
+// agreed to be named. Example:
+//
+//   "elmhurst": [
+//     "Griffon's office is at 650 W. Grand Ave in Elmhurst — most Elmhurst sites are a 10-minute drive.",
+//   ],
+export const LOCAL_NOTES = {}
 
-CITY_LIST.forEach((cityName) => {
-  const slug = cityName.toLowerCase().replace(/ /g, "-");
+export const slugify = (name) =>
+  name
+    .toLowerCase()
+    .trim()
+    .replace(/['’]/g, "")
+    .replace(/\./g, "")
+    .replace(/&/g, "and")
+    .replace(/\s+/g, "-")
 
+export const LOCATION_PAGES = {}
+CITY_LIST.forEach((city) => {
+  const slug = slugify(city)
   LOCATION_PAGES[slug] = {
-    city: cityName,
-    services: sameServices(cityName)
-  };
-});
+    city,
+    slug,
+    label: NEIGHBORHOODS.has(city) ? city : `${city}, IL`,
+    isNeighborhood: NEIGHBORHOODS.has(city),
+    notes: LOCAL_NOTES[slug] || [],
+  }
+})
+
+// Accepts old-style slugs too (e.g. "st.-charles").
+export const findCity = (slug = "") => LOCATION_PAGES[slugify(slug)] || null
