@@ -1,5 +1,6 @@
 import React, { useState } from "react"
 import axios from "axios"
+import { trackLead } from "../lib/track"
 
 export default function OrderModal({ open, onClose }) {
   const [state, setState] = useState({
@@ -29,6 +30,7 @@ export default function OrderModal({ open, onClose }) {
         message: `DIRECT CAMERA ORDER REQUEST:\n\n${state.orderDetails}`,
       })
 
+      trackLead("camera_order")
       setStatus("ok")
 
       // reset after short pause

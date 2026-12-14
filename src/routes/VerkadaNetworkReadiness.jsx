@@ -1,6 +1,7 @@
 // src/routes/VerkadaNetworkReadiness.jsx
 import React, { useEffect, useMemo, useRef, useState } from "react"
 import { Helmet } from "react-helmet"
+import { trackLead } from "../lib/track"
 
 const TOOL_URL = "https://network-tester.support.verkada.com/network-tester"
 const SITE = "https://griffonsys.com"
@@ -187,6 +188,8 @@ export default function VerkadaNetworkReadiness() {
         const data = await res.json().catch(() => ({}))
         throw new Error(data?.error || `Lead endpoint returned ${res.status}`)
       }
+
+      trackLead("verkada_network_readiness")
 
       // Open Verkada tool in new tab, keep your page open
       track("verkada_network_tester_open_after_gate", {

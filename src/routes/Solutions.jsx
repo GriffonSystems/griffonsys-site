@@ -3,6 +3,7 @@ import React, { useState } from "react"
 import axios from "axios"
 import { Helmet } from "react-helmet"
 import { Link } from "react-router-dom"
+import { trackLead } from "../lib/track"
 
 export default function Solutions() {
   const items = [
@@ -61,6 +62,7 @@ export default function Solutions() {
         phone: "",
         message: `Request for more information about: ${selected}`,
       })
+      trackLead("solutions_info_request")
       setStatus("ok")
       setTimeout(() => {
         setState({ name: "", company: "", email: "" })

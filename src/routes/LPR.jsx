@@ -3,6 +3,7 @@ import React, { useState } from "react"
 import { Link } from "react-router-dom"
 import { Helmet } from "react-helmet"
 import axios from "axios"
+import { trackLead } from "../lib/track"
 
 export default function LPR() {
   const [showForm, setShowForm] = useState(false)
@@ -38,6 +39,7 @@ export default function LPR() {
         message: "Request for LPR Demo Unit",
       })
 
+      trackLead("lpr_demo_request")
       setStatus("ok")
       setTimeout(() => {
         setStatus("idle")

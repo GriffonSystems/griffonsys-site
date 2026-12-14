@@ -1,6 +1,7 @@
 // /src/routes/Contact.jsx
 import React, { useRef, useState } from "react"
 import { Helmet } from "react-helmet"
+import { trackLead } from "../lib/track"
 
 const S = (v) => (typeof v === "string" ? v : v == null ? "" : String(v))
 
@@ -48,6 +49,7 @@ export default function Contact() {
         throw new Error(data?.error || `Request failed (${r.status})`)
       }
 
+      trackLead("contact_page")
       setStatus({
         state: "sent",
         msg: `✅ Sent! (Message ID: ${data?.id || "ok"})`,
