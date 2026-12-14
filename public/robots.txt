@@ -3,8 +3,6 @@ Allow: /
 
 # Block internal / non-public paths
 Disallow: /api/
-Disallow: /assets/
-Disallow: /hero/
 
 # Block build artifacts
 Disallow: /*.map$
