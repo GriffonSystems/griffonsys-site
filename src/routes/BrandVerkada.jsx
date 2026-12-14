@@ -406,9 +406,15 @@ export default function VendorVerkada() {
         </div>
       </div>
 
-      <h1 className="text-3xl md:text-4xl font-bold mb-8">
+      <h1 className="text-3xl md:text-4xl font-bold mb-3">
         Verkada Installer &amp; Integrator in Chicago &amp; Illinois
       </h1>
+      <p className="text-gray-700 mb-8">
+        Looking for local installation?{" "}
+        <Link to="/verkada-installer-chicago" className="text-blue-700 underline">
+          Verkada installation in Chicagoland →
+        </Link>
+      </p>
 
       {/* WHY VERKADA */}
       <section className="max-w-4xl mb-12">
