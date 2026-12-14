@@ -20,6 +20,7 @@ import Industries from "./Industries"
 
 // Brand pages
 import BrandVerkada from "./BrandVerkada"
+import VerkadaChicago from "./VerkadaChicago"
 import BrandAvigilon from "./BrandAvigilon"
 import AvigilonCloud from "./AvigilonCloud"
 import VendorAlta from "./VendorAlta"
@@ -156,6 +157,7 @@ export default function App() {
 
         {/* Brand pages */}
         <Route path="/brands/verkada" element={<BrandVerkada />} />
+        <Route path="/verkada-installer-chicago" element={<VerkadaChicago />} />
         <Route path="/brands/avigilon" element={<BrandAvigilon />} />
         <Route path="/brands/avigilon-cloud" element={<AvigilonCloud />} />
         <Route path="/brands/alta" element={<VendorAlta />} />
