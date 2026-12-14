@@ -3,6 +3,9 @@ import ReactDOM from "react-dom/client"
 import { BrowserRouter } from "react-router-dom"
 import App from "./routes/App"
 import "./index.css"
+import { installContactClickTracking } from "./lib/track"
+
+installContactClickTracking()
 
 ReactDOM.createRoot(document.getElementById("root")).render(
   <React.StrictMode>
