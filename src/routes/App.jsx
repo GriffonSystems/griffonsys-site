@@ -71,7 +71,7 @@ export default function App() {
     "@context": "https://schema.org",
     "@type": "SecuritySystemInstallationService",
     name: "Griffon Systems, Inc.",
-    url: "https://www.griffonsys.com",
+    url: "https://griffonsys.com",
     telephone: "+1-630-607-0346",
     address: {
       "@type": "PostalAddress",

@@ -14,7 +14,7 @@ export default function Commercial() {
           name="description"
           content="Commercial security systems for offices, retail, mixed-use and hospitality. Griffon Systems deploys Avigilon & Verkada video surveillance, access control and monitoring for Illinois businesses."
         />
-        <link rel="canonical" href="https://www.griffonsys.com/commercial" />
+        <link rel="canonical" href="https://griffonsys.com/commercial" />
 
         {/* OG */}
         <meta property="og:title" content="Commercial Security Solutions | Griffon Systems" />
@@ -22,8 +22,8 @@ export default function Commercial() {
           property="og:description"
           content="Video surveillance, access control and intrusion systems for Illinois commercial facilities."
         />
-        <meta property="og:image" content="https://www.griffonsys.com/images/industries/commercial2.jpg" />
-        <meta property="og:url" content="https://www.griffonsys.com/commercial" />
+        <meta property="og:image" content="https://griffonsys.com/images/industries/commercial2.jpg" />
+        <meta property="og:url" content="https://griffonsys.com/commercial" />
         <meta property="og:type" content="website" />
 
         {/* Twitter */}
@@ -33,7 +33,7 @@ export default function Commercial() {
           name="twitter:description"
           content="Security systems for offices, retail and corporate buildings — Avigilon & Verkada."
         />
-        <meta name="twitter:image" content="https://www.griffonsys.com/images/industries/commercial2.jpg" />
+        <meta name="twitter:image" content="https://griffonsys.com/images/industries/commercial2.jpg" />
 
         {/* JSON-LD */}
         <script
@@ -45,14 +45,14 @@ export default function Commercial() {
               name: "Commercial Security Solutions",
               description:
                 "Video surveillance, access control, intrusion and loss prevention for Illinois commercial properties.",
-              image: "https://www.griffonsys.com/images/industries/commercial2.jpg",
-              url: "https://www.griffonsys.com/commercial",
+              image: "https://griffonsys.com/images/industries/commercial2.jpg",
+              url: "https://griffonsys.com/commercial",
               areaServed: "Illinois",
               provider: {
                 "@type": "LocalBusiness",
                 name: "Griffon Systems, Inc.",
                 telephone: "+16306070346",
-                url: "https://www.griffonsys.com",
+                url: "https://griffonsys.com",
                 address: {
                   "@type": "PostalAddress",
                   streetAddress: "650 West Grand Ave #206",

@@ -15,7 +15,7 @@ export default function About() {
           name="description"
           content="Griffon Systems designs and deploys enterprise IP video surveillance and access control systems — trusted by manufacturing, municipal, education, and commercial organizations across Illinois."
         />
-        <link rel="canonical" href="https://www.griffonsys.com/about" />
+        <link rel="canonical" href="https://griffonsys.com/about" />
 
         {/* OpenGraph */}
         <meta property="og:title" content="About Griffon Systems" />
@@ -23,8 +23,8 @@ export default function About() {
           property="og:description"
           content="Meet the Illinois-based team behind Avigilon, Verkada, Axis, and municipal wireless deployments."
         />
-        <meta property="og:image" content="https://www.griffonsys.com/logo.png" />
-        <meta property="og:url" content="https://www.griffonsys.com/about" />
+        <meta property="og:image" content="https://griffonsys.com/logo.png" />
+        <meta property="og:url" content="https://griffonsys.com/about" />
         <meta property="og:type" content="website" />
 
         {/* Twitter */}
@@ -38,8 +38,8 @@ export default function About() {
               "@context": "https://schema.org",
               "@type": "LocalBusiness",
               name: "Griffon Systems, Inc.",
-              url: "https://www.griffonsys.com",
-              logo: "https://www.griffonsys.com/logo.png",
+              url: "https://griffonsys.com",
+              logo: "https://griffonsys.com/logo.png",
               description:
                 "Illinois-based security integrator specializing in Avigilon, Verkada, and Axis systems.",
               areaServed: "Illinois",
