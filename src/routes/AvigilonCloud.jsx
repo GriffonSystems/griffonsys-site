@@ -140,12 +140,12 @@ export default function AvigilonCloud() {
           name="keywords"
           content="Avigilon Alta, cloud video surveillance, Avigilon cloud cameras, cloud VMS, Illinois Avigilon dealer"
         />
-        <link rel="canonical" href="https://www.griffonsys.com/brands/avigilon-cloud" />
+        <link rel="canonical" href="https://griffonsys.com/brands/avigilon-cloud" />
 
         <meta property="og:title" content="Avigilon Alta Cloud Video | Griffon Systems" />
         <meta property="og:description" content="Cloud-native AI video surveillance — simple, scalable, and secure." />
-        <meta property="og:image" content="https://www.griffonsys.com/images/og/avigilon-cloud.jpg" />
-        <meta property="og:url" content="https://www.griffonsys.com/brands/avigilon-cloud" />
+        <meta property="og:image" content="https://griffonsys.com/images/og/avigilon-cloud.jpg" />
+        <meta property="og:url" content="https://griffonsys.com/brands/avigilon-cloud" />
         <meta property="og:type" content="product" />
 
         <script
@@ -157,13 +157,13 @@ export default function AvigilonCloud() {
               name: "Avigilon Alta Cloud Video",
               brand: "Avigilon",
               category: "Cloud Video Surveillance",
-              url: "https://www.griffonsys.com/brands/avigilon-cloud",
+              url: "https://griffonsys.com/brands/avigilon-cloud",
               areaServed: "Illinois",
               provider: {
                 "@type": "LocalBusiness",
                 name: "Griffon Systems, Inc.",
                 telephone: "+16306070346",
-                url: "https://www.griffonsys.com",
+                url: "https://griffonsys.com",
               },
             }),
           }}
